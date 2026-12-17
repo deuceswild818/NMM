@@ -182,7 +182,7 @@ def run_pipeline():
         f"Shopify HTTP {resp.status_code} starting bulk op: {resp.text}"
     )
 
-    res = resp.json()
+  res = resp.json()
   if res.get("errors") or not res.get("data"):
     raise RuntimeError(f"Shopify GraphQL error starting bulk op: {res}")
 
@@ -193,8 +193,6 @@ def run_pipeline():
   errors = bulk_result.get("userErrors", [])
   if errors:
     raise RuntimeError(f"Shopify GraphQL Error: {errors}")
-
-
   # 2. Poll until COMPLETED
   while True:
     poll_resp = requests.post(
