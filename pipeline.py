@@ -9,6 +9,7 @@ SHOPIFY_CLIENT_ID = os.environ["SHOPIFY_CLIENT_ID"].strip()
 SHOPIFY_CLIENT_SECRET = os.environ["SHOPIFY_CLIENT_SECRET"].strip()
 GRAPHQL_URL = f"https://{SHOP_DOMAIN}/admin/api/2025-10/graphql.json"
 
+
 def get_shopify_token() -> str:
   resp = requests.post(
       f"https://{SHOP_DOMAIN}/admin/oauth/access_token",
