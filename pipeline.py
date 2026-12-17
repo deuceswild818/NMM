@@ -37,40 +37,6 @@ HEADERS = {
     "Content-Type": "application/json",
 }
 
-#
-
-  diag_query = """
-  {
-    currentAppInstallation {
-      accessScopes {
-        handle
-      }
-    }
-    orders(first: 1) {
-      edges {
-        node {
-          id
-          name
-          lineItems(first: 1) {
-            edges {
-              node {
-                id
-                sellingPlan {
-                  sellingPlanId
-                  name
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  """
-  diag_res = requests.post(
-      GRAPHQL_URL, json={"query": diag_query}, headers=HEADERS, timeout=30
-  ).json()
-  print("Diagnostic check:", diag_res)
 
 # Look back 14 days to capture new orders + TryNow trial completions
 lookback_date = (datetime.now(timezone.utc) - timedelta(days=14)).strftime(
@@ -205,6 +171,38 @@ WHEN NOT MATCHED THEN INSERT (
 
 
 def run_pipeline():
+      diag_query = """
+  {
+    currentAppInstallation {
+      accessScopes {
+        handle
+      }
+    }
+    orders(first: 1) {
+      edges {
+        node {
+          id
+          name
+          lineItems(first: 1) {
+            edges {
+              node {
+                id
+                sellingPlan {
+                  sellingPlanId
+                  name
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  """
+  diag_res = requests.post(
+      GRAPHQL_URL, json={"query": diag_query}, headers=HEADERS, timeout=30
+  ).json()
+  print("Diagnostic check:", diag_res)
   # 1. Trigger Shopify Bulk Query
   resp = requests.post(
       GRAPHQL_URL, json={"query": BULK_MUTATION}, headers=HEADERS, timeout=30
