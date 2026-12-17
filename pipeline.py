@@ -171,7 +171,7 @@ WHEN NOT MATCHED THEN INSERT (
 
 
 def run_pipeline():
-      diag_query = """
+  diag_query = """
   {
     currentAppInstallation {
       accessScopes {
