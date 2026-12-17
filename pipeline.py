@@ -1,3 +1,9 @@
+import os
+import time
+from datetime import datetime, timedelta, timezone
+import requests
+import snowflake.connector
+
 SHOP_DOMAIN = (
     os.environ["SHOPIFY_DOMAIN"]
     .strip()
@@ -31,27 +37,8 @@ HEADERS = {
     "Content-Type": "application/json",
 }
 
-import os
-import time
-from datetime import datetime, timedelta, timezone
-import requests
-import snowflake.connector
 
-# Load credentials from environment variables
-SHOP_DOMAIN = (
-    os.environ["SHOPIFY_DOMAIN"]
-    .strip()
-    .removeprefix("https://")
-    .removeprefix("http://")
-    .rstrip("/")
-)
-SHOPIFY_TOKEN = os.environ["SHOPIFY_TOKEN"].strip()
-GRAPHQL_URL = f"https://{SHOP_DOMAIN}/admin/api/2025-10/graphql.json"
 
-HEADERS = {
-    "X-Shopify-Access-Token": SHOPIFY_TOKEN,
-    "Content-Type": "application/json",
-}
 
 # Look back 14 days to capture new orders + TryNow trial completions
 lookback_date = (datetime.now(timezone.utc) - timedelta(days=14)).strftime(
