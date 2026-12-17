@@ -18,7 +18,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        working-directory: ./main
+        working-directory: deuceswild818/NMM
         run: pip install -r requirements.txt
 
       - name: Run pipeline
