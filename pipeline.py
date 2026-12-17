@@ -1,3 +1,35 @@
+SHOP_DOMAIN = (
+    os.environ["SHOPIFY_DOMAIN"]
+    .strip()
+    .removeprefix("https://")
+    .removeprefix("http://")
+    .rstrip("/")
+)
+SHOPIFY_CLIENT_ID = os.environ["SHOPIFY_CLIENT_ID"].strip()
+SHOPIFY_CLIENT_SECRET = os.environ["SHOPIFY_CLIENT_SECRET"].strip()
+GRAPHQL_URL = f"https://{SHOP_DOMAIN}/admin/api/2025-10/graphql.json"
+
+def get_shopify_token() -> str:
+  resp = requests.post(
+      f"https://{SHOP_DOMAIN}/admin/oauth/access_token",
+      headers={"Content-Type": "application/x-www-form-urlencoded"},
+      data={
+          "grant_type": "client_credentials",
+          "client_id": SHOPIFY_CLIENT_ID,
+          "client_secret": SHOPIFY_CLIENT_SECRET,
+      },
+      timeout=30,
+  )
+  if resp.status_code != 200:
+    raise RuntimeError(f"Shopify token HTTP {resp.status_code}: {resp.text}")
+  return resp.json()["access_token"]
+
+
+HEADERS = {
+    "X-Shopify-Access-Token": get_shopify_token(),
+    "Content-Type": "application/json",
+}
+
 import os
 import time
 from datetime import datetime, timedelta, timezone
