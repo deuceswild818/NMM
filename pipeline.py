@@ -39,7 +39,7 @@ HEADERS = {
 
 
 # Look back 14 days to capture new orders + TryNow trial completions
-lookback_date = (datetime.now(timezone.utc) - timedelta(days=14)).strftime(
+lookback_date = (datetime.now(timezone.utc) - timedelta(days=500)).strftime(
     "%Y-%m-%dT%H:%M:%SZ"
 )
 
