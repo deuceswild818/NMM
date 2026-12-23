@@ -25,7 +25,7 @@ def get_shopify_token() -> str:
           "client_id": SHOPIFY_CLIENT_ID,
           "client_secret": SHOPIFY_CLIENT_SECRET,
       },
-      timeout=30,
+      timeout=90,
   )
   if resp.status_code != 200:
     raise RuntimeError(f"Shopify token HTTP {resp.status_code}: {resp.text}")
@@ -200,12 +200,12 @@ def run_pipeline():
   }
   """
   diag_res = requests.post(
-      GRAPHQL_URL, json={"query": diag_query}, headers=HEADERS, timeout=30
+      GRAPHQL_URL, json={"query": diag_query}, headers=HEADERS, timeout=90
   ).json()
   print("Diagnostic check:", diag_res)
   # 1. Trigger Shopify Bulk Query
   resp = requests.post(
-      GRAPHQL_URL, json={"query": BULK_MUTATION}, headers=HEADERS, timeout=30
+      GRAPHQL_URL, json={"query": BULK_MUTATION}, headers=HEADERS, timeout=90
   )
   if resp.status_code != 200:
     raise RuntimeError(
@@ -226,7 +226,7 @@ def run_pipeline():
   # 2. Poll until COMPLETED
   while True:
     poll_resp = requests.post(
-        GRAPHQL_URL, json={"query": POLL_QUERY}, headers=HEADERS, timeout=30
+        GRAPHQL_URL, json={"query": POLL_QUERY}, headers=HEADERS, timeout=90
     )
     if poll_resp.status_code != 200:
       raise RuntimeError(
@@ -256,7 +256,7 @@ def run_pipeline():
   # 3. Download JSONL locally
   local_file = "/tmp/shopify_orders.jsonl"
   with open(local_file, "wb") as f:
-    f.write(requests.get(download_url, timeout=60).content)
+    f.write(requests.get(download_url, timeout=90).content)
 
   # 4. Load into Snowflake & Merge
   conn = snowflake.connector.connect(
